@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clicker Game</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #020617, #0f172a);
+      color: #f8fafc;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #020617;
+      padding: 15px;
+      font-size: 22px;
+      font-weight: bold;
+      border-bottom: 2px solid #1e293b;
+    }
+
+    .ad {
+      background: #1e293b;
+      margin: 15px;
+      padding: 15px;
+      border: 2px dashed #64748b;
+      color: #cbd5f5;
+      border-radius: 8px;
+    }
+
+    .game {
+      margin: 30px auto;
+      max-width: 400px;
+      padding: 20px;
+      background: #020617;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2, h3 {
+      margin: 10px 0;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 20px;
+      width: 100%;
+      background: #38bdf8;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .upgrade {
+      background: #22c55e;
+    }
+
+    .upgrade:hover {
+      background: #16a34a;
+    }
+
+    footer {
+      font-size: 12px;
+      opacity: 0.7;
+      margin: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>🖱️ Clicker Game</header>
+
+  <div class="ad">
+    Espaço para anúncio (Google AdSense)
+  </div>
+
+  <div class="game">
+    <h2>Pontos: <span id="score">0</span></h2>
+    <h3>Pontos por clique: <span id="perClick">1</span></h3>
+
+    <button onclick="clickButton()">CLICAR</button>
+
+    <button class="upgrade" onclick="buyUpgrade()">
+      Upgrade (+1 por clique)<br>
+      Custo: <span id="upgradeCost">10</span>
+    </button>
+  </div>
+
+  <div class="ad">
+    Espaço para anúncio
+  </div>
+
+  <footer>
+    Jogo Clicker © 2026
+  </footer>
+
+  <script>
+    let score = 0;
+    let perClick = 1;
+    let upgradeCost = 10;
+
+    function loadGame() {
+      score = Number(localStorage.getItem('score')) || 0;
+      perClick = Number(localStorage.getItem('perClick')) || 1;
+      upgradeCost = Number(localStorage.getItem('upgradeCost')) || 10;
+      updateUI();
+    }
+
+    function saveGame() {
+      localStorage.setItem('score', score);
+      localStorage.setItem('perClick', perClick);
+      localStorage.setItem('upgradeCost', upgradeCost);
+    }
+
+    function clickButton() {
+      score += perClick;
+      updateUI();
+      saveGame();
+    }
+
+    function buyUpgrade() {
+      if (score >= upgradeCost) {
+        score -= upgradeCost;
+        perClick++;
+        upgradeCost = Math.floor(upgradeCost * 1.5);
+        updateUI();
+        saveGame();
+      } else {
+        alert('Pontos insuficientes!');
+      }
+    }
+
+    function updateUI() {
+      document.getElementById('score').innerText = score;
+      document.getElementById('perClick').innerText = perClick;
+      document.getElementById('upgradeCost').innerText = upgradeCost;
+    }
+
+    loadGame();
+  </script>
+
+</body>
+</html>
